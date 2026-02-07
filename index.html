@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pertanyaan Penting ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff4e8a, #6a00ff);
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  animation: glow 2s infinite alternate;
+}
+
+p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#yesBtn {
+  background: #00ff88;
+  color: black;
+  margin-right: 15px;
+}
+
+#noBtn {
+  background: #ff0044;
+  color: white;
+  position: absolute;
+}
+
+video {
+  width: 85%;
+  max-width: 400px;
+  border-radius: 15px;
+  margin-top: 25px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.6);
+  display: none;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff; }
+  to { text-shadow: 0 0 25px #ffccff; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Aku punya pertanyaan buat kamu ❤️</h1>
+  <p>Mau terus sama aku nggak? 🥺</p>
+
+  <button id="yesBtn">Mau 💖</button>
+  <button id="noBtn">Tidak 😜</button>
+
+  <br><br>
+  <video id="romanticVideo" src="romantis.mp4"></video>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const video = document.getElementById("romanticVideo");
+
+// Tombol NO kabur saat didekati
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+// Kalau YES ditekan
+yesBtn.addEventListener("click", () => {
+  document.querySelector("p").innerHTML = "Yeayyy ❤️ Aku senang banget!";
+  video.style.display = "block";
+  video.play();
+});
+</script>
+
+</body>
+</html>
